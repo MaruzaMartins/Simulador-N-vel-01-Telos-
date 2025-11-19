@@ -596,7 +596,7 @@ const repassesJson = [
   }
 ]
 
-// ================= PLOT TWIST - DADOS INVÁLIDOS =================
+//  PLOT TWIST - DADOS INVÁLIDOS
 
 const dadosInvalidos = [
   { orgao: "MEC", data: "01/01/2024", valor: 500.00, status: "sucesso" },
@@ -612,7 +612,7 @@ const dadosInvalidos = [
   { orgao: "MEC", data: "22/01/2024", valor: 1100.00, status: "falha" }
 ]
 
-// ================= REGRAS DE VALIDAÇÃO (HU5 + HU6) =================
+// REGRAS DE VALIDAÇÃO (Hist 5 + 6) 
 
 const todasTransacoes = [...repassesJson, ...dadosInvalidos]
 
@@ -622,7 +622,7 @@ function ehTransacaoInvalida(transacao) {
 
 const transacoesValidas = todasTransacoes.filter(t => !ehTransacaoInvalida(t))
 
-// ================= FUNÇÕES AUXILIARES =================
+// FUNÇÕES AUXILIARES 
 
 function contarSucesso(lista) {
   return lista.filter(item => item.status === "sucesso").length
@@ -676,7 +676,7 @@ function somarValoresPorCampo(lista, campo) {
   return resultado
 }
 
-// ================= HU2 - RESUMOS SUCESSO/FALHA =================
+// Hist 2 - RESUMOS SUCESSO/FALHA 
 
 function resumoSucesso(lista) {
   const sucesso = lista.filter(item => item.status === "sucesso")
@@ -686,7 +686,7 @@ function resumoSucesso(lista) {
   const valorTotal = somarValores(sucesso)
   const valorPorOrgao = somarValoresPorCampo(sucesso, "orgao")
 
-  console.log("========== RESUMO - SUCESSO ==========")
+  console.log("         RESUMO - SUCESSO ")
   console.log("a) Quantidade total de repasses bem sucedidos:", quantidadeTotal)
   console.log("b) Quantidade por órgão:", quantidadePorOrgao)
   console.log("c) Valor total dos repasses bem sucedidos:", valorTotal)
@@ -714,7 +714,7 @@ function resumoFalha(lista) {
   console.log()
 }
 
-// ================= HU3 - ESTATÍSTICAS =================
+// hist 3- ESTATÍSTICAS 
 
 function encontrarMaiorValor(lista) {
   let maior = lista[0]
@@ -834,7 +834,7 @@ function exibirDetalhesTransacoesPorOrgao(lista, orgaoAlvo) {
   console.log()
 }
 
-// ================= HU5 - TRATAMENTO DE ERROS =================
+//  hist 5 - TRATAMENTO DE ERROS
 
 function listarTransacoesInvalidas(lista) {
   const invalidas = lista.filter(ehTransacaoInvalida)
@@ -862,7 +862,7 @@ function listarTransacoesInvalidas(lista) {
   console.log()
 }
 
-// ================= EXECUÇÃO DO RELATÓRIO (HU1, HU2, HU3, HU4, HU5, HU6) =================
+// EXECUÇÃO DO RELATÓRIO (hist do 1 ao 6)
 
 const totalRepasses = transacoesValidas.length
 
@@ -872,16 +872,16 @@ console.log("Sucessos:", contarSucesso(transacoesValidas))
 console.log("Falhas:", contarFalha(transacoesValidas))
 console.log()
 
-// HU2
+// hist 2
 resumoSucesso(transacoesValidas)
 resumoFalha(transacoesValidas)
 
-// HU3
+// hist 3
 resumoEstatisticas(transacoesValidas)
 
-// HU4 – escolhe aqui o órgão que o usuário quer analisar
+// Hist 4 – nessa parte eu vou querer que ele escolha o órgão que o usuário quer analisar
 const ORGAO_HU4 = "MEC"
 exibirDetalhesTransacoesPorOrgao(todasTransacoes, ORGAO_HU4)
 
-// HU5 + HU6
+// Hist 5 e 6
 listarTransacoesInvalidas(todasTransacoes)
